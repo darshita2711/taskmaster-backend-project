@@ -7,11 +7,24 @@ import express from "express";
 // Import database connection
 import connectDB from "./config/db.js";
 
+// Import user routes
+import userRoutes from "./routes/api/userRoutes.js";
+
+
 // Create Express app
 const app = express();
 
 // Middleware to read JSON data
 app.use(express.json());
+
+// Register user routes
+app.use("/api/users", userRoutes);
+
+// Home route for testing
+app.get("/", (req, res) => {
+  res.send("TaskMaster API is running!");
+});
+
 
 // Define port
 const PORT = process.env.PORT || 5000;
