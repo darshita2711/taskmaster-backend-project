@@ -9,6 +9,8 @@ import connectDB from "./config/db.js";
 
 // Import user routes
 import userRoutes from "./routes/api/userRoutes.js";
+// Import project routes
+import projectRoutes from "./routes/api/projectRoutes.js";
 
 
 // Create Express app
@@ -19,6 +21,8 @@ app.use(express.json());
 
 // Register user routes
 app.use("/api/users", userRoutes);
+// Register project routes
+app.use("/api/projects", projectRoutes);
 
 // Home route for testing
 app.get("/", (req, res) => {
