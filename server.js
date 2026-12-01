@@ -11,6 +11,8 @@ import connectDB from "./config/db.js";
 import userRoutes from "./routes/api/userRoutes.js";
 // Import project routes
 import projectRoutes from "./routes/api/projectRoutes.js";
+// Import task routes
+import taskRoutes from "./routes/api/taskRoutes.js";
 
 
 // Create Express app
@@ -23,6 +25,8 @@ app.use(express.json());
 app.use("/api/users", userRoutes);
 // Register project routes
 app.use("/api/projects", projectRoutes);
+// Register task routes
+app.use("/api/tasks", taskRoutes);
 
 // Home route for testing
 app.get("/", (req, res) => {
